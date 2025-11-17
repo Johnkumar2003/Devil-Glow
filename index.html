@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Devil Glow</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"/>
+
+    <style>
+    body {
+      background-color: #fff9f7;
+      font-family: 'Poppins', sans-serif;
+    }
+    .navbar{
+      background-color: #feaec9;
+      padding-top: 25px;
+      padding-bottom: 25px;
+    }
+    .navbar-brand {
+      font-weight: bold;
+      color: #d63384 !important;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover {
+      transform: scale(1.03);
+    }
+    .product-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      background: #fff;
+    }
+    .discount {
+      color: #28a745;
+      font-weight: bold;
+    }
+    .about-section, .contact-section {
+      background: #fff;
+      border-radius: 15px;
+      padding: 40px;
+      margin-top: 40px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    footer {
+      background-color: #ffe1e1;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .btn-primary {
+      background-color: #d63384;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #b0226d;
+    }
+    .form-control:focus {
+      border-color: #d63384;
+      box-shadow: 0 0 0 0.2rem rgba(214, 51, 132, 0.25);
+    }
+    .carousel {
+      margin-left: 15%;
+      margin-top: 20px;
+      margin-right: 15%;
+    }
+    .carousel-inner img {
+      border-radius: 15px;
+    }
+    .cart{
+      margin-left: 12px;
+      color: blue;
+    }
+    .video{
+      margin-top: 30px;
+      margin-left: 10%;
+    }
+  </style>
+  </head>
+ <body>
+  <!-- Header and Navbar -->
+  <header>
+    <nav class="navbar navbar-expand-lg ">
+      <div class="container">
+        <!-- <a class="navbar-brand" href="#">GlowUp</a> -->
+         <a style="padding-right: 10px;"><img src="presentation_glow-high.png" width="80px"/></a>
+
+        <!-- Toggler for mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <a class="nav-link active" href="home.html">Home</a>
+            </li>
+
+            <!-- Categories Dropdown -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Categories
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+                <li><a class="dropdown-item" href="men.html">Men</a></li>
+                <li><a class="dropdown-item" href="women.html">Women</a></li>
+              </ul>
+            </li>
+
+            <!-- Brands Dropdown -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="brandsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Brands
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="brandsDropdown">
+                <li><a class="dropdown-item" href="plum.html">Plum</a></li>
+                <li><a class="dropdown-item" href="maybelline.html">Maybelline</a></li>
+                <li><a class="dropdown-item" href="mac.html">MAC</a></li>
+                <li><a class="dropdown-item" href="bodyshop.html">The Body Shop</a></li>
+                <li><a class="dropdown-item" href="lakme.html">Lakme</a></li>
+                <li><a class="dropdown-item" href="halo.html">Halo beauty</a></li>
+                <li><a class="dropdown-item" href="clarins.html">Clarins</a></li>
+              </ul>
+            </li>
+          </ul>
+
+          <!-- Search Bar -->
+          <form class="d-flex me-3" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search for products..." aria-label="Search">
+            <!-- <button class="btn btn-outline-dark" type="submit">Search</button> -->
+          </form>
+
+          <div>
+            <a href="login.html"><button class="btn btn-primary me-2" data-bs-target="#loginModal">Log In</button></a>
+            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</button>
+          </div>
+        </div>
+      <a class="cart"><img src="https://static-assets-web.flixcart.com/batman-returns/batman-returns/p/images/header_cart-eed150.svg" alt=""><span>Cart</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Login</h5></div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3"><input type="email" class="form-control" placeholder="Email" required></div>
+            <div class="mb-3"><input type="password" class="form-control" placeholder="Password" required></div>
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="modal fade" id="signupModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Sign Up</h5></div>
+        <div class="modal-body">
+          <form>
+            <div class="mb-3"><input type="text" class="form-control" placeholder="Full Name" required></div>
+            <div class="mb-3"><input type="email" class="form-control" placeholder="Email" required></div>
+            <div class="mb-3"><input type="password" class="form-control" placeholder="Password" required></div>
+            <button type="submit" class="btn btn-primary w-100">Create Account</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- carousel -->
+  <div id="carouselExampleIndicators" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active"
+        aria-current="true" aria-label="Slide 1"></button>
+      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1"
+        aria-label="Slide 2"></button>
+      <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2"
+        aria-label="Slide 3"></button>
+    </div>
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img
+          src="https://png.pngtree.com/background/20230426/original/pngtree-selection-of-makeup-products-on-a-dark-background-picture-image_2484043.jpg"
+          class="d-block w-100" alt="..." height="350px">
+      </div>
+      <div class="carousel-item">
+        <img
+          src="https://img.graphicsurf.com/2018/09/cosmetics-vector-free-icon-set1.jpg"
+          class="d-block w-100" alt="..." height="350px">
+      </div>
+      <div class="carousel-item">
+        <img
+          src="https://img.freepik.com/free-photo/monochrome-beauty-product-skincare_23-2151307298.jpg?semt=ais_hybrid&w=740&q=80"
+          class="d-block w-100" alt="..." height="350px">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators"
+      data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators"
+      data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+
+
+  <!-- video -->
+<section class="video">
+  <video src="https://www.pexels.com/download/video/8128402/" width="90%" height="300px"></video>
+</section>
+
+  <!-- Product Section -->
+  <div class="container my-5">
+    <h2 class="text-center mb-4">View Our Products</h2>
+
+    <!-- Example Product Grid (Women's Section) -->
+    <div class="row g-4" id="women">
+      <div class="col-md-3">
+        <div class="product-card p-3 text-center">
+          <img src="https://lh6.googleusercontent.com/proxy/DSilxEMpjiMdTxDCiBHlRdj34dzrMAYe0riJckdKAU1Z9BHyuU8ts9jPyx4YSDpyHtdKjbZS4QL19y0HwjLb7dUTiaNyq-H3ZoenJxEQ8TBF" alt="Silk Serum">
+          <h5 class="mt-2">Silk Serum</h5>
+          <p><del>₹1799</del> <span class="discount">₹1499</span></p>
+          <a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="product-card p-3 text-center">
+          <img src="https://cdn.fynd.com/v2/falling-surf-7c8bb8/fyprod/wrkr/products/pictures/item/free/original/mac-cosmetics/9LE543ZF0AX-1/0/XDy7PgfeVb-1.jpg" alt="Shimmer Blush">
+          <h5 class="mt-2">Shimmer Blush</h5>
+          <p><del>₹1199</del> <span class="discount">₹999</span></p>
+          <a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="product-card p-3 text-center">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwqxYNp_B7kOSppOQT3gtAmkoKoRHW0VAfgw&s" alt="Velvet Lipstick">
+          <h5 class="mt-2">Velvet Lipstick</h5>
+          <p><del>₹1099</del> <span class="discount">₹899</span></p>
+          <a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="product-card p-3 text-center">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUEI-x0OauvDJN9dWc8T2I4neVnTOS0JyEjA&s" alt="Glow Powder">
+          <h5 class="mt-2">Glow Powder</h5>
+          <p><del>₹1399</del> <span class="discount">₹1199</span></p>
+          <a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="product-card p-3 text-center">
+          <img src="https://m.media-amazon.com/images/I/61DvX+9-W3L.jpg" alt="Rose Cleanser">
+          <h5 class="mt-2">Rose Cleanser</h5>
+          <p><del>₹999</del> <span class="discount">₹799</span></p>
+          <a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="product-card p-3 text-center">
+          <img src="https://aqualogica.in/cdn/shop/files/1_3fb16485-9c07-4182-9f46-f4650b1cf1ba.jpg?v=1736425943" alt="Hydra Moisturizer">
+          <h5 class="mt-2">Hydra Moisturizer</h5>
+          <p><del>₹1599</del> <span class="discount">₹1299</span></p>
+          <a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="product-card p-3 text-center">
+          <img src="https://www.maybelline.co.in/-/media/project/loreal/brand-sites/mny/apac/in/products/face/foundation/fitme-matte-and-poreless-foundation/modules/product-info/128-warm-nude/fmt-bottle_128.jpg?rev=42327bb57fa64062a263ec501934fddb" alt="Matte Foundation">
+          <h5 class="mt-2">Matte Foundation</h5>
+          <p><del>₹1999</del> <span class="discount">₹1699</span></p>
+          <a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="product-card p-3 text-center">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmDwDgb4VGdJPQA89GxHmTvseeRr5AY5qdRg&s" alt="Luminous Primer">
+          <h5 class="mt-2">Luminous Primer</h5>
+          <p><del>₹999</del> <span class="discount">₹799</span></p>
+          <a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a>
+        </div>
+      </div>
+
+      <div class="col-md-3"><div class="product-card p-3 text-center"><img src="https://rukminim2.flixcart.com/image/480/640/xif0q/deodorant/u/w/w/236-luminous-mist-1-body-mist-bath-body-works-men-women-original-imagzhtue4sn5bqx.jpeg?q=90" alt="Body Mist"><h5 class="mt-2">Body Mist</h5><p><del>₹799</del> <span class="discount">₹599</span></p><a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a></div></div>
+
+      <div class="col-md-3"><div class="product-card p-3 text-center"><img src="https://img.freepik.com/free-vector/nail-polish-set_1284-16263.jpg?semt=ais_hybrid&w=740&q=80" alt="Nail Polish Set"><h5 class="mt-2">Nail Polish Set</h5><p><del>₹899</del> <span class="discount">₹699</span></p><a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a></div></div>
+
+      <div class="col-md-3"><div class="product-card p-3 text-center"><img src="https://vaadiherbals.in/cdn/shop/files/AloeVera_CucumberMistToner110ml_fb3fd8f5-0148-4093-97d4-964af73f8b3b.jpg?v=1715669768" alt="Aloe Toner"><h5 class="mt-2">Aloe Toner</h5><p><del>₹999</del> <span class="discount">₹799</span></p><a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a></div></div>
+
+      <div class="col-md-3"><div class="product-card p-3 text-center"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAdM08JCbFY1hmqpvfK8W70SB21DgJRy_btQ&s" alt="Face Mist"><h5 class="mt-2">Face Mist</h5><p><del>₹899</del> <span class="discount">₹699</span></p><a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a></div></div>
+
+      <div class="col-md-3"><div class="product-card p-3 text-center"><img src="https://natashaskitchen.com/wp-content/uploads/2025/01/Whipped-Cream-Recipe-SQ.jpg" alt="Whipped Cream"><h5 class="mt-2">Whipped Cream</h5><p><del>₹1299</del> <span class="discount">₹999</span></p><a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a></div></div>
+
+      <div class="col-md-3"><div class="product-card p-3 text-center"><img src="https://images-cdn.ubuy.ae/63e4ee75b6cdf7554b1b23d2-hayward-enterprises-brand-perfume-oil.jpg" alt="Perfume Oil"><h5 class="mt-2">Perfume Oil</h5><p><del>₹1499</del> <span class="discount">₹1199</span></p><a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a></div></div>
+
+      <div class="col-md-3"><div class="product-card p-3 text-center"><img src="https://goodchoiceindia.com/cdn/shop/files/EL05_30b2a7ac-eec3-4e7d-b050-c57554fb7d1f.jpg?v=1736945263" alt="Eye Liner"><h5 class="mt-2">Eye Liner</h5><p><del>₹899</del> <span class="discount">₹699</span></p><a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a></div></div>
+
+      <div class="col-md-3"><div class="product-card p-3 text-center"><img src="https://www.victoriassecret.in/on/demandware.static/-/Sites-vs_master_catalog/default/dwbc8efdef/large/11201543063Q_OF_F.jpg" alt="Shine Gloss"><h5 class="mt-2">Shine Gloss</h5><p><del>₹999</del> <span class="discount">₹799</span></p><a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a></div></div>
+
+      <div class="col-md-3"><div class="product-card p-3 text-center"><img src="https://www.dotandkey.com/cdn/shop/files/1e.jpg?v=1760127117&width=700" alt="Lip Balm"><h5 class="mt-2">Lip Balm</h5><p><del>₹499</del> <span class="discount">₹349</span></p><a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a></div></div>
+
+      <div class="col-md-3"><div class="product-card p-3 text-center"><img src="https://purerootsherbals.in/wp-content/uploads/2024/04/1-min.png" alt="Hair Serum"><h5 class="mt-2">Hair Serum</h5><p><del>₹1199</del> <span class="discount">₹999</span></p><a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a></div></div>
+
+      <div class="col-md-3"><div class="product-card p-3 text-center"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQOkCQqWjH0VM1_nvw1KliHr1QnGbekMCmo_Q&s" alt="Eye Cream"><h5 class="mt-2">Eye Cream</h5><p><del>₹1399</del> <span class="discount">₹1099</span></p><a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a></div></div>
+
+      <div class="col-md-3"><div class="product-card p-3 text-center"><img src="https://dr.rashel.in/cdn/shop/products/Vitamin_C_Face_Cream.jpg?v=1755964552" alt="Face cream"><h5 class="mt-2">Face Cream</h5><p><del>₹1199</del> <span class="discount">₹999</span></p><a href="payment.html"><button class="btn btn-sm btn-primary w-100">Add to Cart</button></a></div></div>
+    </div>
+
+  <!-- Trending pro -->
+
+  <div class="container my-5">
+    <h2 class="text-center mb-4">Trending 💖 Cosmetics</h2>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="product-card p-3 text-center">
+          <a href="make.html"><img
+            src="https://media.istockphoto.com/id/1091190268/vector/vector-design-element-for-beauty-salon-lash-and-brow.jpg?s=612x612&w=0&k=20&c=FjMecj7c_exgqqCdkxQHvbImBqNPEiNE05NiMTYpuzo="
+            alt=" ... " ></a>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="product-card p-3 text-center">
+          <a href="skin.html"><img src="https://thumbs.dreamstime.com/b/skin-care-logo-inspiration-vector-beauty-butterfly-skin-care-logo-inspiration-vector-181052872.jpg"
+            alt=" ... "></a>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="product-card p-3 text-center">
+          <a href="hair.html"><img src="https://img.freepik.com/premium-vector/hair-care-logo-hair-skin-vector-minimalist-simple-icon-template-design_557439-13882.jpg"
+            alt=" ... "></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+    <!-- About Section -->
+    <div class="about-section mt-5">
+      <h3>About Our Company</h3>
+      <p>
+        GlowUp Cosmetics is your trusted partner for natural, cruelty-free beauty. 
+        We combine the best of science and nature to help you shine with confidence. 
+        Every product is dermatologically tested and designed to nourish your skin gently.
+      </p>
+    </div>
+
+    <!-- Contact Section -->
+    <div class="contact-section mt-5">
+      <h3>Contact Us</h3>
+      <form>
+        <div class="mb-3">
+          <label class="form-label">Your Name</label>
+          <input type="text" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Your Email</label>
+          <input type="email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Message</label>
+          <textarea class="form-control" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send Message</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 GlowUp Cosmetics. All Rights Reserved.</p>
+  </footer>
+
+  <a href="#"><button style="width: 280px; background-color: white; margin-left: 40%; color: black;border-radius: 20px; border: 2px solid #feaec9; padding-top: 5px; margin-top: 10px;"  >GO TO TOP</button></a>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

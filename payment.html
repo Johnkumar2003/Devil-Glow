@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Demo Payment</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  .product-card{
+    margin-top: 20px;
+  }
+    .product-card:hover {
+      transform: scale(1.01);
+    }
+    .pay{
+      align-items: center; 
+      align-content: center; 
+      display: flex;
+      gap: 5px;
+      /* flex-direction: column; */
+    }
+    .pay span{
+      display: flex;
+      gap: 5px;
+    }
+
+</style>
+
+</head>
+<body >
+
+<div class="product-card" style="max-width:400px; margin:auto;padding:10px;background: pink;border-radius:10px;box-shadow:0 0 10px green; margin-top: 38px; ">
+<h3 class="text-center mt-3">Proceed Your Payment</h3>
+  <div  class="pay">
+    <span><img src="https://static.vecteezy.com/system/resources/thumbnails/019/909/641/small/paytm-transparent-paytm-free-free-png.png" width="90px"><input type="radio"></span>
+    <span><img src="https://cdn.iconscout.com/icon/free/png-256/free-phonepe-icon-svg-download-png-2249157.png" width="100px"><input type="radio"></span>
+    <span><img src="https://1000logos.net/wp-content/uploads/2023/03/Google-Pay-logo.png" width="100px"><input type="radio"></span>
+  </div>
+    
+    <h3>Card Payment</h3>
+
+    <hr>
+
+    <input class="form-control" placeholder="Card Number"><br>
+    <input class="form-control" placeholder="Expiry Date"><br>
+    <input class="form-control" placeholder="CVV"><br>
+    
+      <hr>
+   <h5 style="margin-left: 90px;">Total Amount : ₹ 1000</h5>
+
+    <a href=success.html><button onclick="submitPayment()" style="padding: 15px; margin-top:1px; margin-left: 40px; background-color: #c0adf5; border-radius: 30px; width: 300px; border: none;font-weight: 700;">Pay Now</button></a>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js"></script>
+</body>
+</html>
